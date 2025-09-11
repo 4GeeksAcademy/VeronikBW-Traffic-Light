@@ -1,27 +1,33 @@
-import React from "react";
+import { useState } from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
-
-//create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+	const [on, setOn] = useState("onClick")
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
+	const changeColor = (color) => {
+		setOn(color)
+	}
+
+	return (
+		<>
+			<div className="container">
+				<div className="stick"></div>
+				<div className="box">
+					<div className={
+						`red ${on == "red" ? "light-on" : " "}`}
+						onClick={() => changeColor("red")
+						}
+					></div>
+					<div className={
+						`yellow ${on == "yellow" ? "light-on" : " "}`}
+						onClick={() => changeColor("yellow")}
+						></div>
+					<div className={
+						`green ${on == "green" ? "light-on" : ""}`}
+						onClick={() => changeColor("green")}
+						></div>
+				</div>
+			</div>
+		</>
 	);
 };
 
